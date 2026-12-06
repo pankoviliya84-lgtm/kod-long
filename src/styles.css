@@ -1,0 +1,360 @@
+/* Фирменные токены «Кода долголетия». Поверхности и текст берутся из токенов
+   VKUI, поэтому светлая/тёмная тема VK работает автоматически; здесь — только
+   фирменные акценты и раскладка. */
+
+.kl-brand {
+  display: contents;
+  --kl-emerald: #064c48;
+  --kl-emerald-contrast: #ffffff;
+  --kl-coral: #d97861;
+  --kl-bg: #f7f5ef;
+  --kl-text: #1d302e;
+  --kl-muted: #60716e;
+}
+
+.vkui--vkBase--dark .kl-brand,
+.vkui--vkCom--dark .kl-brand,
+.vkui--vkIOS--dark .kl-brand {
+  --kl-emerald: #8fd0c9;
+  --kl-emerald-contrast: #06332f;
+  --kl-coral: #e89a86;
+  --kl-bg: #111a19;
+  --kl-text: #e8efee;
+  --kl-muted: #a7b6b3;
+}
+
+.kl-brand .kl-primary {
+  background-color: var(--kl-emerald);
+  color: var(--kl-emerald-contrast);
+}
+
+.kl-brand .kl-primary:hover {
+  opacity: 0.92;
+}
+
+.kl-brand .kl-marked {
+  background-color: var(--kl-coral);
+  color: #2b1410;
+}
+
+.kl-brand .kl-muted {
+  color: var(--kl-muted);
+}
+
+.kl-brand .kl-error {
+  color: var(--vkui--color_text_negative, #c0392b);
+}
+
+.kl-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.kl-side-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--kl-emerald);
+}
+
+.kl-side-logo {
+  flex-shrink: 0;
+}
+
+.kl-section-card,
+.kl-choice-card {
+  cursor: pointer;
+  border-radius: 18px;
+  min-height: 44px;
+}
+
+.kl-card-icon {
+  color: var(--kl-emerald);
+  margin-bottom: 8px;
+}
+
+.kl-card-title {
+  margin-bottom: 6px;
+}
+
+.kl-card-text {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.kl-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kl-question {
+  font-size: 22px;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.kl-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kl-after-mark {
+  display: block;
+  margin-top: 8px;
+}
+
+.kl-inline-icon {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Календарь семи дней */
+.kl-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kl-week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  min-height: 64px;
+  border-radius: 14px;
+  background: var(--vkui--color_background_secondary, rgba(0, 0, 0, 0.04));
+  font-size: 14px;
+}
+
+.kl-week-day--today {
+  outline: 2px solid var(--kl-emerald);
+  outline-offset: -2px;
+}
+
+.kl-week-day--done {
+  background: var(--kl-emerald);
+  color: var(--kl-emerald-contrast);
+}
+
+.kl-week-day--future {
+  opacity: 0.65;
+}
+
+.kl-week-weekday {
+  font-size: 12px;
+  text-transform: lowercase;
+}
+
+.kl-week-number {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.kl-week-dot {
+  min-height: 16px;
+  font-size: 14px;
+}
+
+/* Дыхательный круг: 10 с цикл, мягкая подсказка, не обязательный ритм */
+.kl-breath {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kl-breath-circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--kl-coral), var(--kl-emerald) 75%);
+  opacity: 0.85;
+}
+
+.kl-breath--on .kl-breath-circle {
+  animation: kl-breathe 10s ease-in-out infinite;
+}
+
+.kl-breath-labels {
+  position: absolute;
+  inset: auto 0 -8px 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--kl-muted);
+}
+
+.kl-breath-in,
+.kl-breath-out {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+}
+
+.kl-breath--on .kl-breath-in {
+  animation: kl-phase-in 10s ease-in-out infinite;
+}
+
+.kl-breath--on .kl-breath-out {
+  animation: kl-phase-out 10s ease-in-out infinite;
+}
+
+@keyframes kl-breathe {
+  0%,
+  100% {
+    transform: scale(0.82);
+  }
+  45%,
+  55% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes kl-phase-in {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kl-phase-out {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  60%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.kl-practice {
+  text-align: center;
+}
+
+.kl-timer {
+  font-size: 44px;
+  font-variant-numeric: tabular-nums;
+  margin: 8px 0;
+}
+
+.kl-practice-hint {
+  display: block;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.kl-practice-done {
+  display: block;
+  margin-top: 10px;
+  color: var(--kl-emerald);
+  font-weight: 600;
+}
+
+.kl-switch-row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.kl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kl-chips--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.kl-chip {
+  min-height: 40px;
+}
+
+.kl-chip--active {
+  outline: 2px solid var(--kl-emerald);
+  border-radius: 10px;
+}
+
+.kl-json {
+  max-height: 260px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--vkui--color_background_secondary, rgba(0, 0, 0, 0.04));
+  border-radius: 12px;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.kl-disclaimer-text {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.kl-disclaimer-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Доступность: фокус клавиатуры и reduced motion */
+.kl-brand .vkuiButton__host {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.kl-brand .vkuiChip__host {
+  min-height: 44px;
+}
+
+.kl-brand a:focus-visible,
+.kl-brand [role='button']:focus-visible,
+.kl-brand button:focus-visible,
+.kl-brand input:focus-visible,
+.kl-brand pre:focus-visible {
+  outline: 2px solid var(--kl-coral);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kl-breath--on .kl-breath-circle,
+  .kl-breath--on .kl-breath-in,
+  .kl-breath--on .kl-breath-out {
+    animation: none;
+  }
+  .kl-breath--on .kl-breath-in {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 360px) {
+  .kl-question {
+    font-size: 22px;
+  }
+  .kl-timer {
+    font-size: 36px;
+  }
+  .kl-week {
+    gap: 4px;
+  }
+}
