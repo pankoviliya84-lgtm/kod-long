@@ -1,3 +1,4 @@
+import {Activity} from './panels/Activity';import {Breath} from './panels/Breath';
 import { useEffect } from 'react';
 import {
   SplitLayout,
@@ -36,9 +37,10 @@ import { Profile } from './panels/Profile';
 import { NotFound } from './panels/NotFound';
 
 const NAV_ITEMS: Array<{ section: SectionId; path: string; title: string; icon: React.ReactNode }> = [
-  { section: 'today', path: '/today', title: 'Сегодня', icon: <Icon28CheckCircleOutline /> },
-  { section: 'sleep', path: '/sleep', title: 'Сон', icon: <Icon28MoonOutline /> },
-  { section: 'supplements', path: '/supplements', title: 'БАДы', icon: <Icon28BookOutline /> },
+  { section:'home',path:'/',title:'Главная',icon:<Icon28SunOutline/> },
+  { section:'supplements',path:'/supplements',title:'БАДы',icon:<Icon28BookOutline/> },
+  { section:'activity',path:'/activity',title:'Активность',icon:<Icon28CheckCircleOutline/> },
+  { section:'breath',path:'/breath',title:'Дыхание',icon:<Icon28MoonOutline/> },
   { section: 'profile', path: '/profile', title: 'Профиль', icon: <Icon28UserOutline /> },
 ];
 
@@ -54,6 +56,7 @@ function AppShell() {
     analytics.track('section_open', { section });
   }, [section]);
 
+  if (!ready) return <ScreenSpinner/>;
   const view = (
     <View
       nav={VIEW}
@@ -62,6 +65,8 @@ function AppShell() {
       onSwipeBack={() => routeNavigator.back()}
     >
       <Home id={PANELS.HOME} />
+      <Activity id={PANELS.ACTIVITY} active={activePanel===PANELS.ACTIVITY}/>
+      <Breath id={PANELS.BREATH} active={activePanel===PANELS.BREATH}/>
       <Today id={PANELS.TODAY} />
       <Sleep id={PANELS.SLEEP} active={activePanel === PANELS.SLEEP} />
       <Supplements id={PANELS.SUPPLEMENTS} />
@@ -75,20 +80,13 @@ function AppShell() {
     return (
       <div className="kl-brand">
         <SplitLayout popout={!ready ? <ScreenSpinner /> : undefined}>
-          <SplitCol width={280} maxWidth={280} fixed>
+          <SplitCol width={212} maxWidth={212} fixed>
             <Div>
               <Title level="2" className="kl-side-title">
                 <Icon28SunOutline className="kl-side-logo" /> Код долголетия
               </Title>
             </Div>
             <Group>
-              <Cell
-                activated={section === 'home'}
-                onClick={() => routeNavigator.push('/')}
-                before={<Icon28SunOutline />}
-              >
-                Главная
-              </Cell>
               {NAV_ITEMS.map((item) => (
                 <Cell
                   key={item.section}

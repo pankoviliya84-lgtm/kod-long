@@ -38,6 +38,11 @@ export interface AppState {
   practices: PracticeRun[];
   favorites: string[];
   animation: boolean;
+  moves?: string[];
+  saved?: string[];
+  recent?: string[];
+  sound?: boolean;
+  duration?: number;
 }
 
 export function emptyState(): AppState {
@@ -259,6 +264,11 @@ export function parseState(raw: unknown): AppState | null {
     practices: practices.slice(0, MAX_PRACTICE_RUNS),
     favorites,
     animation: raw.animation,
+    ...(Array.isArray(raw.moves)?{moves:raw.moves.filter(x=>typeof x==='string' && /^\d{4}-\d{2}-\d{2}:(?:[0-9]|1[0-9])$/.test(x)).slice(0,30)}:{}),
+    ...(Array.isArray(raw.saved)?{saved:raw.saved.filter(x=>typeof x==='string' && /^[a-z0-9-]{1,16}$/.test(x)).slice(0,28)}:{}),
+    ...(Array.isArray(raw.recent)?{recent:raw.recent.filter(x=>typeof x==='string' && KNOWN_SLUGS.has(x)).slice(0,7)}:{}),
+    ...(typeof raw.sound==='boolean'?{sound:raw.sound}:{}),
+    ...(typeof raw.duration==='number' && [1,2,3,5].includes(raw.duration)?{duration:raw.duration}:{}),
   };
 }
 

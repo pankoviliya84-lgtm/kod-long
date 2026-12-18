@@ -1,3 +1,4 @@
+import {Notice} from '../components/Visual';
 import { useRef, useState, type FC } from 'react';
 import {
   Panel,
@@ -24,11 +25,11 @@ import {
 import { useAppData } from '../state/AppData';
 import { makeExport, parseImport, setAnimation } from '../lib/store';
 import { COMMUNITY_URL } from '../data/community';
-import { MedicalDisclaimer } from '../components/MedicalDisclaimer';
+
 import { analytics } from '../lib/analytics';
 
 export const Profile: FC<NavIdProps> = ({ id }) => {
-  const { state, storageMode, storageNotice, saveError, replaceState, resetAll, update } = useAppData();
+  const { resolveConflict,state, storageMode, storageNotice, saveError, replaceState, resetAll, update } = useAppData();
   const [showJson, setShowJson] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +37,7 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
   const [pendingImport, setPendingImport] = useState<ReturnType<typeof parseImport> | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  const legacy=(()=>{try{return new URLSearchParams(location.search).has('vk_user_id')&&!!localStorage.getItem('kod-long:v1')}catch{return false}})();
   const exportJson = makeExport(state);
 
   const downloadJson = () => {
@@ -76,7 +78,7 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
 
   return (
     <Panel id={id}>
-      <PanelHeader>Профиль</PanelHeader>
+      <PanelHeader>Профиль</PanelHeader><Notice/>
 
       <Group header={<Header size="s">Хранение данных</Header>}>
         <Div>
@@ -85,6 +87,10 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
               ? 'Записи сохраняются в небольшом хранилище VK и дублируются на этом устройстве.'
               : 'Записи хранятся локально на этом устройстве.'}
           </Text>
+          {saveError?.startsWith('Есть изменения')&&<div className="kl-actions">
+            <Button onClick={()=>{if(window.confirm('Заменить местные записи версией из ВК?'))resolveConflict(true)}}>Взять из ВК</Button>
+            <Button onClick={()=>{if(window.confirm('Заменить записи ВК местной версией?'))resolveConflict(false)}}>Взять с устройства</Button>
+          </div>}
           {storageNotice && <Caption className="kl-muted kl-after-mark">{storageNotice}</Caption>}
           {saveError && <Caption className="kl-error kl-after-mark">{saveError}</Caption>}
           <Caption className="kl-muted kl-after-mark">
@@ -122,6 +128,10 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
           >
             Импорт записей
           </Button>
+          {legacy&&<Button size="l" mode="secondary" stretched onClick={()=>{
+            try{setPendingImport(parseImport(localStorage.getItem('kod-long:v1')||''))}
+            catch{setError('Старая копия не прошла проверку.')}
+          }}>Перенести мои записи из версии 1.0</Button>}
           <input
             ref={fileRef}
             type="file"
@@ -172,7 +182,7 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
         <Div>
           <Text className="kl-card-text">
             «Код долголетия» — спокойный научно-популярный помощник: одна привычка на неделю,
-            короткие практики дыхания и образовательные карточки о веществах. Версия 1.0.0.
+            упражнения, практики дыхания и образовательные карточки о веществах. Версия 2.1.0.
           </Text>
         </Div>
         <Div>
@@ -187,7 +197,7 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
         </Div>
       </Group>
 
-      <MedicalDisclaimer />
+      
 
       {confirmDelete && (
         <Alert
@@ -213,7 +223,7 @@ export const Profile: FC<NavIdProps> = ({ id }) => {
       {pendingImport && (
         <Alert
           title="Заменить записи импортом?"
-          description="Текущие записи будут полностью заменены данными из файла."
+          description="Данные на всех синхронизированных устройствах будут заменены. Сначала сохраните экспорт."
           onClose={() => setPendingImport(null)}
           onClosed={() => {}}
           actions={[

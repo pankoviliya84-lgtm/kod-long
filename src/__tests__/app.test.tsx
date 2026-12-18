@@ -21,7 +21,7 @@ function clickCard(text: string | RegExp) {
 describe('прямые маршруты', () => {
   it('главная открывается по /', async () => {
     renderAt('#/');
-    expect(await screen.findByText('Три инструмента — один спокойный ритм')).toBeTruthy();
+    expect(await screen.findByText('С чего начнём?')).toBeTruthy();
   });
 
   it('/today открывает онбординг привычки', async () => {

@@ -1,3 +1,4 @@
+import {Notice} from '../components/Visual';
 import { useEffect, useState, type FC } from 'react';
 import {
   Panel,
@@ -107,7 +108,7 @@ export const Sleep: FC<SleepProps> = ({ id, active }) => {
           }
         >
           {practice.title}
-        </PanelHeader>
+        </PanelHeader><Notice/>
         <Group>
           <Div className="kl-practice">
             {practice.animated && <BreathCircle animated={state.animation} />}
@@ -181,7 +182,7 @@ export const Sleep: FC<SleepProps> = ({ id, active }) => {
 
   return (
     <Panel id={id}>
-      <PanelHeader>Сон и дыхание</PanelHeader>
+      <PanelHeader>Сон и дыхание</PanelHeader><Notice/>
 
       <Group header={<Header size="s">Вечерняя практика</Header>}>
         <Div>
@@ -191,7 +192,7 @@ export const Sleep: FC<SleepProps> = ({ id, active }) => {
           </Text>
         </Div>
         <CardGrid size="l">
-          {PRACTICES.map((item) => (
+          {PRACTICES.slice(0,3).map((item) => (
             <Card
               key={item.id}
               mode="shadow"

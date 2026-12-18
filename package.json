@@ -1,7 +1,7 @@
 {
   "name": "kod-dolgoletiya",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "«Код долголетия» — VK Mini App: Мой код дня, Сон и дыхание, Навигатор по БАДам",
   "scripts": {

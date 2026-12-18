@@ -358,3 +358,58 @@
     gap: 4px;
   }
 }
+.kl-brand{--paper:#fffaf2;--ink:#283e35;--soft:#f4ecdf;--accent:#934220;--sage:#254f41;--white:white}
+.kl-brand .vkuiPanel__in,.kl-brand .vkuiPanel,.kl-brand .vkuiPanel__in::before,.kl-brand .vkuiPanelHeader__in,.kl-brand .vkuiTabbar__host{background:var(--paper);color:var(--ink)}
+.kl-brand .vkuiPanel__in{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+.kl-brand .vkuiTabbarItem__selected{color:var(--sage)}
+.kl-brand .vkuiTabbarItem__text{font-size:clamp(9px,2.7vw,12px)}
+.nature{margin:0 auto;width:100%;max-width:660px;padding:0 16px 25px;box-sizing:border-box;font:16px/1.45 -apple-system,Arial,sans-serif;color:var(--ink)}
+.nature h1,.nature h2{font:normal 32px/1.1 Georgia,serif;letter-spacing:-.8px;margin:14px 0}
+.nature h2{font-size:24px;margin-top:22px}
+.nature button,.link{border:0;cursor:pointer;background:none;font:inherit;color:inherit;padding:0}
+.nature button:disabled{opacity:.55;cursor:default}
+.photo{background-size:307% 307%;aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden}
+.photo svg{position:absolute;width:100%;height:100%;inset:0}
+.nature .tile{display:flex;width:100%;text-align:left;background:var(--soft);border-radius:20px;align-items:center;margin:12px 0;gap:14px;padding-right:12px;box-sizing:border-box}
+.tile .photo{width:34%;max-width:132px;flex:none}
+.tile span{flex:1;font-size:14px;overflow-wrap:anywhere}
+.tile b{display:block;font:clamp(20px,5.9vw,25px)/1.15 Georgia;margin:7px 0}
+.tile em{font:24px Georgia}
+.warn{background:#f8e9d8;color:#70391d;padding:12px 14px;border-radius:14px;font:600 16px/1.4 -apple-system,Arial,sans-serif;margin:12px 16px}
+.nature .warn{margin:12px 0 18px}
+.nature .link,.nature a,.kl-brand .link{color:var(--accent);font-weight:600;text-align:left}
+.choices,.line{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;flex-wrap:wrap}
+.nature .choices button,.nature .action{background:var(--soft);border-radius:24px;flex:1;padding:12px 9px;font-size:14px}
+.nature .choices .on,.nature .action{background:var(--sage);color:var(--white)}
+.nature .action{width:100%;font-size:16px;margin:8px 0}
+.nature details{border-top:1px solid #aa937855;padding:14px 0}
+.nature summary{font-weight:600;cursor:pointer}
+.nature p{margin:10px 0 14px}
+.frame{max-width:360px;margin:auto}
+.nature small{color:var(--accent);font-weight:600}
+.nature select,.nature input[type=search]{border:1px solid #958678;background:var(--paper);color:inherit;border-radius:14px;font:inherit;padding:12px;width:100%;box-sizing:border-box}
+.kl-dark .kl-brand{--paper:#18231e;--ink:#fff5e3;--soft:#303e34;--accent:#ffc09d;--sage:#b7e0ca;--white:#133328}
+.kl-dark .warn{background:#483120;color:#ffe0bd}
+@media(max-width:350px){.tile span{font-size:13px}.nature .tile{gap:9px}.nature{padding-inline:11px}}
+.orb{width:72%;max-width:290px;margin:37px auto;transition:transform 2.9s linear}
+.orb .photo{border-radius:50%;box-shadow:0 0 0 8px var(--paper),0 0 0 10px #d5aa8b,0 0 0 18px var(--soft)}
+.orb strong{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#31190761;color:white;font:28px/1.45 Georgia;text-shadow:0 1px 5px #342519}
+@media(prefers-reduced-motion:reduce){.orb{transform:none!important}}
+
+.kl-brand .vkuiTabbarItem__host:not(.vkuiTabbarItem__selected){color:var(--ink);opacity:.8}
+.kl-brand .vkuiTabbarItem__selected{color:var(--accent)}
+.nature .tag{font-size:14px;display:inline-block;background:var(--soft);border-radius:8px;padding:4px 10px;color:var(--ink);margin:10px 0 0}
+.cover{display:block;width:100%;border-radius:22px;margin-top:8px}
+.nature .filter{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.nature .filter button{border-radius:18px;padding:8px 12px;font-size:14px;background:var(--soft)}
+.nature .filter [aria-pressed=true]{background:var(--sage);color:var(--white)}
+.nature .hint{font-size:15px;margin:12px 0}
+.nature .mini{font-size:14px;color:var(--accent);font-weight:600;letter-spacing:.25px}
+.orb .photo strong{font-size:clamp(20px,5.4vw,27px);line-height:1.18;padding:8px}
+.nature .tile span{padding-block:8px}
+.orb{width:min(65%,26vh);max-width:250px;margin:30px auto}
+.orb .photo strong{font-size:clamp(17px,2.7vh,25px)}
+.nature .frame.exercise{max-width:min(360px,43vh)}
+.nature .filter{gap:5px}
+.nature .filter button{padding:8px 10px}
+@media(min-width:660px){.cover{max-height:238px;background:#003735}.nature .frame.exercise{max-width:360px}}

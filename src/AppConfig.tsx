@@ -44,7 +44,7 @@ export const AppConfig = () => {
       <AdaptivityProvider {...adaptivity}>
         <AppRoot mode="full" safeAreaInsets={vkBridgeInsets}>
           <RouterProvider router={router} notFoundRedirectPath="/404">
-            <App />
+            <div style={{display:'contents'}} className={(vkBridgeAppearance ?? systemScheme)==='dark'?'kl-dark':''}><App /></div>
           </RouterProvider>
         </AppRoot>
       </AdaptivityProvider>

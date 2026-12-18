@@ -1,3 +1,4 @@
+import {Notice} from '../components/Visual';
 import { useEffect, useState, type FC } from 'react';
 import {
   Panel,
@@ -46,7 +47,7 @@ export const Today: FC<NavIdProps> = ({ id }) => {
   if (!week) {
     return (
       <Panel id={id}>
-        <PanelHeader>Мой код дня</PanelHeader>
+        <PanelHeader>Мой код дня</PanelHeader><Notice/>
         {step === 'goal' ? (
           <Group header={<Header size="s">Шаг 1 из 2</Header>}>
             <Div>
@@ -148,7 +149,7 @@ export const Today: FC<NavIdProps> = ({ id }) => {
 
   return (
     <Panel id={id}>
-      <PanelHeader>Мой код дня</PanelHeader>
+      <PanelHeader>Мой код дня</PanelHeader><Notice/>
 
       {over ? (
         <Group header={<Header size="s">Неделя завершена</Header>}>

@@ -1,3 +1,4 @@
+import {additions} from './minerals'
 export type SupplementTag = 'Витамины' | 'Минералы' | 'Жирные кислоты' | 'Комплексы';
 
 export interface SupplementReference {
@@ -22,11 +23,12 @@ export interface SupplementCardData {
 
 const ODS = 'NIH Office of Dietary Supplements (США)';
 
-// Источники проверены 2026-12-06. Прямой HTTP-доступ к ods.od.nih.gov с машины
+// Источники проверены 2026-12-18. Прямой HTTP-доступ к ods.od.nih.gov с машины
 // разработчика блокируется защитой сайта (403), существование и заголовки страниц
 // подтверждены по поисковому индексу. Редактору сообщества стоит перепроверить
 // ссылки в браузере перед публикацией постов.
 export const SUPPLEMENTS: SupplementCardData[] = [
+ {slug:'vitamin-c',title:'Витамин C: простуда и иммунитет',summary:'Участвует в образовании коллагена и помогает усваивать железо из растительных продуктов.',tags:['Витамины'],foodSources:'Сладкий перец, киви, цитрусовые, брокколи. При длительном нагревании часть витамина разрушается.',whereUseful:'При подтверждённом дефиците, включая цингу, лечение назначает врач.',whatIsNotProven:'Нет надёжных оснований обещать быстрое выздоровление после начала приёма при первых симптомах.',discussWithProfessional:'Можно ли восполнить потребность за счёт питания?',references:[{title:'Vitamin C — Health Professional Fact Sheet',url:'https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/',publisher:ODS}],reviewedAt:'2026-12-18',relatedPostUrl:null},
   {
     slug: 'vitamin-d',
     title: 'Витамин D: кости и показания',
@@ -48,7 +50,7 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
   {
@@ -71,7 +73,7 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
   {
@@ -94,7 +96,7 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
   {
@@ -118,7 +120,7 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
   {
@@ -140,7 +142,7 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
   {
@@ -163,9 +165,10 @@ export const SUPPLEMENTS: SupplementCardData[] = [
         publisher: ODS,
       },
     ],
-    reviewedAt: '2026-12-06',
+    reviewedAt: '2026-12-18',
     relatedPostUrl: null,
   },
+ ...additions
 ];
 
 export const SUPPLEMENT_TAGS: SupplementTag[] = ['Витамины', 'Минералы', 'Жирные кислоты', 'Комплексы'];
